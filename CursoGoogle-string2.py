@@ -17,11 +17,11 @@
 # Return the resulting string.
 def verbing(s):
   # +++your code here+++
+  #print(s, len(s) , s[-3:])
   if len(s)<3:
     text = s
-  elif s[:-4]=='ing':
-    print(s[:-4])
-    text = s + 'ly'
+  elif s[-3:]=='ing':
+     text = s + 'ly'
   else :
     text = s + 'ing'
   return text
@@ -35,8 +35,15 @@ def verbing(s):
 # So 'This dinner is not that bad!' yields:
 # This dinner is good!
 def not_bad(s):
-  # +++your code here+++
-  return
+  # +++your code here+++  
+  #print (s)
+  pos_not = s.find('not')
+  pos_bad = s.find('bad')
+  if pos_bad > pos_not :
+    text = s[:pos_not] + 'good' + s[pos_bad+len('bad'):]
+  else:
+    text = s
+  return text
 
 
 # F. front_back
@@ -48,7 +55,19 @@ def not_bad(s):
 #  a-front + b-front + a-back + b-back
 def front_back(a, b):
   # +++your code here+++
-  return
+  #print (a , b)
+  a_remainder = len(a) % 2
+  len_front_a = len(a) // 2 + a_remainder
+  front_a = a[:len_front_a]
+  back_a = a[len_front_a:]
+
+  b_remainder = len(b) % 2
+  len_front_b = len(b)// 2 + b_remainder
+  front_b = b[:len_front_b]
+  back_b = b[len_front_b:]
+  
+  text = front_a + front_b + back_a + back_b
+  return text
 
 
 # Simple provided test() function used in main() to print
@@ -84,4 +103,3 @@ def main():
 
 if __name__ == '__main__':
   main()
-main()
