@@ -62,7 +62,6 @@ def front_x(words):
 def sort_last(sets):
   # +++your code here+++
   #print(sets)
-  #non_ordered_list = list(sets)  
   ordered_list = sorted(sets,key=lambda x:x[1])
   return ordered_list
 
