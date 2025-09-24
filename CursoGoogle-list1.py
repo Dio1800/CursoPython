@@ -41,6 +41,7 @@ def match_ends(words):
 def front_x(words):
   # +++your code here+++
   #print(words)
+  """
   x_list = list()
   other_list = list()
   for i in words:
@@ -51,6 +52,11 @@ def front_x(words):
   x_list.sort()
   other_list.sort()
   text = x_list + other_list
+"""
+  x_list = [ w for w in words if w[0] == 'x' ]
+  other_list = [ w for w in words if w[0] !='x' ]
+  text = sorted(x_list) + sorted(other_list)
+
   return text
 
 # C. sort_last
@@ -59,10 +65,14 @@ def front_x(words):
 # e.g. [(1, 7), (1, 3), (3, 4, 5), (2, 2)] yields
 # [(2, 2), (1, 3), (3, 4, 5), (1, 7)]
 # Hint: use a custom key= function to extract the last element form each set.
+def MyFunction(x):
+  return x[1]
+
 def sort_last(sets):
   # +++your code here+++
   #print(sets)
-  ordered_list = sorted(sets,key=lambda x:x[1])
+  #ordered_list = sorted(sets,key=lambda x:x[1])
+  ordered_list = sorted(sets,key=MyFunction)
   return ordered_list
 
 # Simple provided test() function used in main() to print
