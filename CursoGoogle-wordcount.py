@@ -73,7 +73,10 @@ def read_file(filename:str) -> list:
   return new_list
 
 def read_file_2 (filename:str) -> Counter:
-  word_list = re.findall(r'\w+', open(filename).read().lower())
+  """f = open(filename, 'r', encoding='utf-8')
+  word_list = re.findall(r'\w+', f.read().lower())
+  f.close()"""
+  word_list = re.findall(r'\w+', open(filename, 'r', encoding='utf-8').read().lower())
   contador = Counter(word_list)
   return contador
 
