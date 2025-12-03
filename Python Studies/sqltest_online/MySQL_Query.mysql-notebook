@@ -2,7 +2,7 @@
     "type": "MySQLNotebook",
     "version": "1.0",
     "caption": "DB Notebook",
-    "content": "\\about\n# GROUP BY / HAVING (where do group by)\nuse sakila;\nSELECT\n    c.name as category,\n    AVG(f.length) as avg_length\nFROM category c\nLEFT JOIN  film_category  fc\n    ON fc.category_id = c.category_id\nLEFT JOIN  film  f\n    ON fc.film_id = f.film_id\n\nGROUP BY c.category_id\nHAVING avg_length > 120\nORDER BY avg_length desc\n# JSON\nselect \n    -- JSON_ARRAYAGG(\n        JSON_OBJECT (\n            'id' , film.film_id, \n            'title', film.title,\n            'category', category.name\n        ) as film\n    -- )\nfrom film\nleft join film_category\n    ON film.film_id = film_category.film_id\nleft join category\n    ON category.category_id = film_category.category_id\norder by film.film_id\nuse sakila;\nSelect *\nfrom actor\nWhere (first_name, last_name) in (\n    Select first_name , last_name\n    from actor\n    Where first_name like 'P%' and last_name like '%g%' \n    )\n\n\n# Nested Query / ALL / ANY\nuse sakila;\nSelect *\nfrom payment\nwhere amount >= ALL (Select amount from payment)\n\nSelect first_name , last_name\nfrom actor\nWhere first_name like 'P%' and last_name like '%g%' \n    \n",
+    "content": "\\about\n# GROUP BY / HAVING (where do group by)\nuse sakila;\nSELECT\n    c.name as category,\n    AVG(f.length) as avg_length\nFROM category c\nLEFT JOIN  film_category  fc\n    ON fc.category_id = c.category_id\nLEFT JOIN  film  f\n    ON fc.film_id = f.film_id\n\nGROUP BY c.category_id\nHAVING avg_length > 120\nORDER BY avg_length desc\n# JSON\nselect \n    -- JSON_ARRAYAGG(\n        JSON_OBJECT (\n            'id' , film.film_id, \n            'title', film.title,\n            'category', category.name\n        ) as film\n    -- )\nfrom film\nleft join film_category\n    ON film.film_id = film_category.film_id\nleft join category\n    ON category.category_id = film_category.category_id\norder by film.film_id\nuse sakila;\nSelect *\nfrom actor\nWhere (first_name, last_name) in (\n    Select first_name , last_name\n    from actor\n    Where first_name like 'P%' and last_name like '%g%' \n    )\n\n\n# Nested Query / ALL / ANY\nuse sakila;\nSelect *\nfrom payment\nwhere amount >= ALL (Select amount from payment)\n\nSelect first_name , last_name\nfrom actor\nWhere first_name like 'P%' and last_name like '%g%'    \n\nDELETE\nFROM  film f\nWHERE f.film_id not in (\n    SELECT i2.film_id \n    FROM  inventory i2\n)\n",
     "options": {
         "tabSize": 4,
         "indentSize": 4,
@@ -13,24 +13,24 @@
     "viewState": {
         "cursorState": [
             {
-                "inSelectionMode": true,
+                "inSelectionMode": false,
                 "selectionStart": {
-                    "lineNumber": 49,
-                    "column": 53
+                    "lineNumber": 56,
+                    "column": 2
                 },
                 "position": {
-                    "lineNumber": 47,
-                    "column": 1
+                    "lineNumber": 56,
+                    "column": 2
                 }
             }
         ],
         "viewState": {
             "scrollLeft": 0,
             "firstPosition": {
-                "lineNumber": 35,
+                "lineNumber": 47,
                 "column": 1
             },
-            "firstPositionDeltaTop": -14
+            "firstPositionDeltaTop": 328
         },
         "contributionsState": {
             "editor.contrib.folding": {},
@@ -77,10 +77,11 @@
                 "result": {
                     "type": "resultIds",
                     "list": [
-                        "94891d12-b710-46f7-ed7e-113ec271189f"
+                        "31395d95-6ce2-487f-f826-3520e031a7b1",
+                        "19b7ec16-b32a-4ffb-fe6a-0edbfe4c4406"
                     ]
                 },
-                "currentHeight": 194,
+                "currentHeight": 36,
                 "currentSet": 1,
                 "statements": [
                     {
@@ -105,8 +106,8 @@
             },
             "data": [
                 {
-                    "tabId": "aa02b3ac-4190-4301-94d2-9b2b4068bff0",
-                    "resultId": "94891d12-b710-46f7-ed7e-113ec271189f",
+                    "tabId": "dcc5a3f8-7503-4839-a0f6-3bda7046ed30",
+                    "resultId": "31395d95-6ce2-487f-f826-3520e031a7b1",
                     "rows": [
                         {
                             "0": "Sports",
@@ -168,7 +169,7 @@
                         }
                     ],
                     "executionInfo": {
-                        "text": "OK, 4 records retrieved in 4.017ms"
+                        "text": "OK, 4 records retrieved in 59.278ms"
                     },
                     "totalRowCount": 4,
                     "hasMoreRows": false,
@@ -177,6 +178,32 @@
                     "sql": "\nSELECT\n    c.name as category,\n    AVG(f.length) as avg_length\nFROM category c\nLEFT JOIN  film_category  fc\n    ON fc.category_id = c.category_id\nLEFT JOIN  film  f\n    ON fc.film_id = f.film_id\n\nGROUP BY c.category_id\nHAVING avg_length > 120\nORDER BY avg_length desc",
                     "updatable": false,
                     "fullTableName": ""
+                },
+                {
+                    "tabId": "dcc5a3f8-7503-4839-a0f6-3bda7046ed30",
+                    "resultId": "19b7ec16-b32a-4ffb-fe6a-0edbfe4c4406",
+                    "rows": [],
+                    "columns": [
+                        {
+                            "title": "*",
+                            "field": "0",
+                            "dataType": {
+                                "type": 0
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 0 records retrieved in 1.705ms"
+                    },
+                    "totalRowCount": 0,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "# GROUP BY / HAVING (where do group by)\nuse sakila",
+                    "updatable": false
                 }
             ]
         },
@@ -208,8 +235,7 @@
                 "result": {
                     "type": "resultIds",
                     "list": [
-                        "eb2d6aa4-a9d3-40e8-c5eb-82a701d6ff61",
-                        "4082e1ce-815c-4e28-8061-05f43728767d"
+                        "4212439f-84b8-4a5a-ef16-5cc8d52bcc4d"
                     ]
                 },
                 "currentHeight": 144,
@@ -237,8 +263,8 @@
             },
             "data": [
                 {
-                    "tabId": "aa02b3ac-4190-4301-94d2-9b2b4068bff0",
-                    "resultId": "eb2d6aa4-a9d3-40e8-c5eb-82a701d6ff61",
+                    "tabId": "dcc5a3f8-7503-4839-a0f6-3bda7046ed30",
+                    "resultId": "4212439f-84b8-4a5a-ef16-5cc8d52bcc4d",
                     "rows": [
                         {
                             "0": 1,
@@ -333,32 +359,6 @@
                     "sql": "\nSelect *\nfrom actor\nWhere (first_name, last_name) in (\n    Select first_name , last_name\n    from actor\n    Where first_name like 'P%' and last_name like '%g%' \n    )\n\n",
                     "updatable": true,
                     "fullTableName": ""
-                },
-                {
-                    "tabId": "aa02b3ac-4190-4301-94d2-9b2b4068bff0",
-                    "resultId": "4082e1ce-815c-4e28-8061-05f43728767d",
-                    "rows": [],
-                    "columns": [
-                        {
-                            "title": "*",
-                            "field": "0",
-                            "dataType": {
-                                "type": 0
-                            },
-                            "inPK": false,
-                            "nullable": false,
-                            "autoIncrement": false
-                        }
-                    ],
-                    "executionInfo": {
-                        "text": "OK, 0 records retrieved in 1.113ms"
-                    },
-                    "totalRowCount": 0,
-                    "hasMoreRows": false,
-                    "currentPage": 0,
-                    "index": 0,
-                    "sql": "use sakila",
-                    "updatable": false
                 }
             ]
         },
@@ -370,8 +370,7 @@
                 "result": {
                     "type": "resultIds",
                     "list": [
-                        "2b54034a-c3b4-430c-89a8-75bf7c942b32",
-                        "e90e0163-25a6-46df-d723-787aebad323a"
+                        "b4355b33-4dee-40fc-ea3a-0d31209ea05d"
                     ]
                 },
                 "currentHeight": 344,
@@ -399,8 +398,8 @@
             },
             "data": [
                 {
-                    "tabId": "aa02b3ac-4190-4301-94d2-9b2b4068bff0",
-                    "resultId": "2b54034a-c3b4-430c-89a8-75bf7c942b32",
+                    "tabId": "dcc5a3f8-7503-4839-a0f6-3bda7046ed30",
+                    "resultId": "b4355b33-4dee-40fc-ea3a-0d31209ea05d",
                     "rows": [
                         {
                             "0": 342,
@@ -632,32 +631,6 @@
                     "sql": "\nSelect *\nfrom payment\nwhere amount >= ALL (Select amount from payment)\n",
                     "updatable": true,
                     "fullTableName": ""
-                },
-                {
-                    "tabId": "aa02b3ac-4190-4301-94d2-9b2b4068bff0",
-                    "resultId": "e90e0163-25a6-46df-d723-787aebad323a",
-                    "rows": [],
-                    "columns": [
-                        {
-                            "title": "*",
-                            "field": "0",
-                            "dataType": {
-                                "type": 0
-                            },
-                            "inPK": false,
-                            "nullable": false,
-                            "autoIncrement": false
-                        }
-                    ],
-                    "executionInfo": {
-                        "text": "OK, 0 records retrieved in 1.291ms"
-                    },
-                    "totalRowCount": 0,
-                    "hasMoreRows": false,
-                    "currentPage": 0,
-                    "index": 0,
-                    "sql": "# Nested Query / ALL / ANY\nuse sakila",
-                    "updatable": false
                 }
             ]
         },
@@ -666,15 +639,105 @@
                 "start": 47,
                 "end": 50,
                 "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "79c60a46-c07a-40df-c6a5-a64e7d8c9a8c"
+                    ]
+                },
+                "currentHeight": 117,
                 "currentSet": 1,
                 "statements": [
                     {
                         "delimiter": ";",
                         "span": {
                             "start": 0,
-                            "length": 98
+                            "length": 97
                         },
                         "contentStart": 0,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "dcc5a3f8-7503-4839-a0f6-3bda7046ed30",
+                    "resultId": "79c60a46-c07a-40df-c6a5-a64e7d8c9a8c",
+                    "rows": [
+                        {
+                            "0": "PENELOPE",
+                            "1": "GUINESS"
+                        },
+                        {
+                            "0": "PARKER",
+                            "1": "GOLDBERG"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "first_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "last_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 2 records retrieved in 1.87ms"
+                    },
+                    "totalRowCount": 2,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "Select first_name , last_name\nfrom actor\nWhere first_name like 'P%' and last_name like '%g%'    \n",
+                    "updatable": false,
+                    "fullTableName": "actor"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 51,
+                "end": 56,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 92
+                        },
+                        "contentStart": 1,
                         "state": 3
                     }
                 ]
@@ -683,8 +746,8 @@
         },
         {
             "state": {
-                "start": 51,
-                "end": 51,
+                "start": 57,
+                "end": 57,
                 "language": "mysql",
                 "currentSet": 1,
                 "statements": [
